@@ -1,0 +1,110 @@
+#include <GL/gl.h>
+#include <GL/glaux.h>
+
+int main(int argc, char** argv)
+{
+   auxInitDisplayMode (AUX_SINGLE | AUX_RGBA);
+   auxInitPosition (0, 0, 500, 500);
+   auxInitWindow (argv[0]);
+
+   glClearColor (0.0, 0.0, 0.0, 0.0);
+   glClear(GL_COLOR_BUFFER_BIT);
+   glColor3f(1.0, 1.0, 1.0);
+   glMatrixMode(GL_PROJECTION);
+   glLoadIdentity();
+   glOrtho(-7.0, 7.0, -7.0, 7.0, -1.0, 1.0);
+   glLineWidth(6);
+   glBegin(GL_LINES);
+     glVertex2f(-8.0, 0.0);
+     glVertex2f(8.0, 0.0);
+     glVertex2f(0.0, -8.0);
+     glVertex2f(0.0, 8.0);
+   glEnd();
+   glColor3f(1.0, 1.0, 1.0);
+   glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();
+   
+ glMatrixMode(GL_MODELVIEW);
+ 
+ glLoadIdentity();//I
+ glTranslatef(-2.0, -2.0, 0.0);
+ glPushMatrix();
+ ///1.adým döndürme
+   glLoadIdentity();//I
+   glTranslatef(2.0, 2.0, 0.0);
+   glRotatef(90.0, 0.0, 0.0, 1.0);
+  glTranslatef(-2.0, -2.0, 0.0);
+   glColor3f(1.0, 0.0, 0.0);
+   glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();
+   
+
+ ///2.adým ölçekleme
+   glLoadIdentity();//I
+   glTranslatef(2.0, 3.0, 0.0);
+   glScalef(3.0, 2.0, 1.0);
+   glTranslatef(-2.0, -3.0, 0.0);
+   glTranslatef(2.0, 2.0, 0.0);
+   glRotatef(90.0, 0.0, 0.0, 1.0);
+  glTranslatef(-2.0, -2.0, 0.0);
+   glColor3f(1.0, 1.0, 0.0);
+   glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();
+
+
+ ///3.adým simetri alma
+   glLoadIdentity();//I
+   glScalef(-1.0, 1.0, 1.0);
+   glTranslatef(2.0, 3.0, 0.0);
+   glScalef(3.0, 2.0, 1.0);
+   glTranslatef(-2.0, -3.0, 0.0);
+   glTranslatef(2.0, 2.0, 0.0);
+   glRotatef(90.0, 0.0, 0.0, 1.0);
+  glTranslatef(-2.0, -2.0, 0.0);
+   glColor3f(1.0, 0.0, 1.0);
+   glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();
+
+//4.adým öteleme
+   glLoadIdentity();//I
+    glTranslatef(-2.0, 1.0, 0.0);//[Tr(-2,1)]
+   glScalef(-1.0, 1.0, 1.0);//[Tr(-2,1)][Ref]
+   glTranslatef(2.0, 3.0, 0.0);//[Tr(-2,1)][Ref][Tr(2,3)]
+   glScalef(3.0, 2.0, 1.0);//[Tr(-2,1)][Ref][Tr(2,3)][Sc]
+   glTranslatef(-2.0, -3.0, 0.0);//[Tr(-2,1)][Ref][Tr(2,3)][Sc][Tr(-2,-3)]
+   glTranslatef(2.0, 2.0, 0.0);//[Tr(-2,1)][Ref][Tr(2,3)][Sc][Tr(-2,-3)][Tr(2,2)]
+   glRotatef(90.0, 0.0, 0.0, 1.0);//[Tr(-2,1)][Ref][Tr(2,3)][Sc][Tr(-2,-3)][Tr(2,2)][Ro]
+glTranslatef(-2.0, -2.0, 0.0);//[Tr(-2,1)][Ref][Tr(2,3)][Sc][Tr(-2,-3)][Tr(2,2)][Ro][Tr(-2,-2)]
+   glColor3f(0.0, 1.0, 1.0);
+   glPopMatrix();
+   glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();
+   
+  /*  glColor3f(0.0, 1.0, 0.0);
+    glPopMatrix();
+      glBegin(GL_TRIANGLES);
+      glVertex2f(2.0, 1.0);
+      glVertex2f(3.0, 1.0);
+      glVertex2f(3.0, 2.0);
+   glEnd();*/
+   glFlush();
+
+   Sleep(9000);
+   return 0;
+}
+

@@ -1,0 +1,11 @@
+void CALLBACK myReshape(GLsizei w, GLsizei h)
+{
+glViewport(0, 0, w, h);// pencereye göre boyutlandýrýyor
+//koordinat sistemini sýfýrla
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+gluPerspective(60.0, (GLfloat) w/(GLfloat) h, 1.0, 20.0);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+glTranslatef (0.0, 0.0, -5.0);
+}
